@@ -269,8 +269,8 @@ end
 local function buildSpellEntry(menuRoot, spellId, location, portalId, dbRow)
     local cdTime = false
     local spellCooldown = C_Spell.GetSpellCooldown(spellId)
-    if spellCooldown and not issecretvalue(spellCooldown.startTime) and spellCooldown.startTime > 0 then
-        cdTime = spellCooldown.startTime + spellCooldown.duration
+    if spellCooldown and not issecretvalue(spellCooldown.timeUntilEndOfStartRecovery) and spellCooldown.timeUntilEndOfStartRecovery ~= nil then
+        cdTime = GetTime() + spellCooldown.timeUntilEndOfStartRecovery
     end
 
     local element = buildEntry(
